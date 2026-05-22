@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Siddique Sons Super Store – Shahkot</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700;900&family=DM+Sans:wght@300;400;500;600&family=Noto+Nastaliq+Urdu&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+
+  <style>
+    :root {
+      --navy:        #0f1f3d;
+      --navy-mid:    #162a52;
+      --navy-light:  #1e3a6e;
+      --mint:        #3ddbc7;
+      --mint-soft:   #5ee8d4;
+      --mint-pale:   #d4f5f0;
+      --cream:       #f7f9fb;
+      --white:       #ffffff;
+      --text-dark:   #0d1b35;
+      --text-body:   #3a4a6b;
+      --text-muted:  #6b7fa3;
+      --card-bg:     #ffffff;
+      --border:      #e3eaf5;
+      --shadow-sm:   0 2px 12px rgba(15,31,61,0.07);
+      --shadow-md:   0 8px 32px rgba(15,31,61,0.13);
+      --shadow-lg:   0 20px 60px rgba(15,31,61,0.18);
+      --radius:      16px;
+      --radius-sm:   10px;
+      --transition:  all 0.32s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text-body);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── SCROLLBAR ─────────────────────────── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--cream); }
+    ::-webkit-scrollbar-thumb { background: var(--mint); border-radius: 99px; }
+
+    /* ── NAV ───────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5%;
+      height: 70px;
+      background: rgba(15,31,61,0.97);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(61,219,199,0.15);
+      box-shadow: 0 4px 30px rgba(0,0,0,0.18);
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: 0.01em;
+      line-height: 1.2;
+    }
+    .nav-logo span { color: var(--mint); }
+
+    .nav-links { display: flex; gap: 2.2rem; list-style: none; }
+    .nav-links a {
+      color: rgba(255,255,255,0.75);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      transition: var(--transition);
+    }
+    .nav-links a:hover { color: var(--mint); }
+
+    .nav-cta {
+      background: var(--mint);
+      color: var(--navy) !important;
+      padding: 0.45rem 1.2rem;
+      border-radius: 99px;
+      font-weight: 600 !important;
+      color: var(--navy);
+    }
+    .nav-cta:hover { background: var(--mint-soft) !important; color: var(--navy) !important; }
+
+    /* ── HERO ──────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      background: var(--navy);
+      display: flex; align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding: 100px 5% 60px;
+    }
+
+    /* Geometric background decoration */
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -120px; right: -120px;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(61,219,199,0.12) 0%, transparent 70%);
+      animation: pulse 6s ease-in-out infinite;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -180px; left: -100px;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(61,219,199,0.07) 0%, transparent 70%);
+      animation: pulse 8s ease-in-out infinite reverse;
+    }
+    @keyframes pulse { 0%,100%{transform:scale(1);opacity:1} 50%{transform:scale(1.1);opacity:0.7} }
+
+    .hero-grid {
+      position: relative; z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 4rem;
+      max-width: 1280px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: rgba(61,219,199,0.12);
+      border: 1px solid rgba(61,219,199,0.3);
+      color: var(--mint);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.4rem 1rem;
+      border-radius: 99px;
+      margin-bottom: 1.6rem;
+      animation: fadeUp 0.8s ease both;
+    }
+    .hero-badge i { font-size: 0.7rem; }
+
+    .hero-logo-block {
+      animation: fadeUp 0.9s 0.1s ease both;
+    }
+
+    .logo-text {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.6rem, 5vw, 4rem);
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1.1;
+      margin-bottom: 0.3rem;
+    }
+    .logo-text .accent { color: var(--mint); }
+    .logo-sub {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1rem, 2.2vw, 1.4rem);
+      font-weight: 500;
+      color: rgba(255,255,255,0.55);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 0.15rem;
+    }
+    .logo-divider {
+      width: 80px; height: 3px;
+      background: linear-gradient(90deg, var(--mint), transparent);
+      border-radius: 2px;
+      margin: 1rem 0 1.5rem;
+    }
+
+    .tagline-urdu {
+      font-family: 'Noto Nastaliq Urdu', serif;
+      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+      color: var(--mint-soft);
+      direction: rtl;
+      line-height: 2;
+      margin-bottom: 2rem;
+      animation: fadeUp 1s 0.2s ease both;
+    }
+
+    .hero-actions {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      animation: fadeUp 1s 0.3s ease both;
+    }
+
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      background: var(--mint);
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 0.85rem 2rem;
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      transition: var(--transition);
+      box-shadow: 0 4px 24px rgba(61,219,199,0.35);
+    }
+    .btn-primary:hover {
+      background: var(--mint-soft);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(61,219,199,0.45);
+    }
+
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      border: 1.5px solid rgba(255,255,255,0.25);
+      color: var(--white);
+      font-weight: 500;
+      font-size: 0.95rem;
+      padding: 0.85rem 2rem;
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      transition: var(--transition);
+    }
+    .btn-outline:hover {
+      border-color: var(--mint);
+      color: var(--mint);
+      transform: translateY(-2px);
+    }
+
+    /* Hero Right Panel */
+    .hero-info-panel {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius);
+      padding: 2.5rem;
+      backdrop-filter: blur(10px);
+      animation: fadeUp 1s 0.4s ease both;
+    }
+
+    .info-item {
+      display: flex; align-items: flex-start; gap: 1.1rem;
+      padding: 1.1rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+    .info-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .info-item:first-child { padding-top: 0; }
+
+    .info-icon {
+      width: 42px; height: 42px;
+      background: rgba(61,219,199,0.15);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--mint);
+      font-size: 1rem;
+      flex-shrink: 0;
+      border: 1px solid rgba(61,219,199,0.2);
+    }
+
+    .info-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--mint);
+      margin-bottom: 0.2rem;
+    }
+    .info-value {
+      color: rgba(255,255,255,0.9);
+      font-size: 0.95rem;
+      font-weight: 400;
+    }
+    .info-value strong { font-weight: 600; color: var(--white); }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── WHOLESALE BANNER ──────────────────── */
+    .wholesale-banner {
+      background: linear-gradient(135deg, var(--navy-light) 0%, var(--navy-mid) 100%);
+      border-top: 3px solid var(--mint);
+      border-bottom: 3px solid var(--mint);
+      padding: 2.5rem 5%;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .wholesale-banner::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 30px,
+        rgba(61,219,199,0.03) 30px,
+        rgba(61,219,199,0.03) 31px
+      );
+    }
+    .wholesale-inner {
+      position: relative; z-index: 1;
+      max-width: 800px; margin: 0 auto;
+    }
+    .wholesale-tag {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: var(--mint);
+      color: var(--navy);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.35rem 1rem;
+      border-radius: 99px;
+      margin-bottom: 0.8rem;
+    }
+    .wholesale-banner h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.5rem, 3.5vw, 2.2rem);
+      color: var(--white);
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+    .wholesale-banner p {
+      color: rgba(255,255,255,0.65);
+      font-size: 1rem;
+    }
+    .wholesale-banner .accent { color: var(--mint); font-weight: 600; }
+
+    /* ── SECTIONS SHARED ───────────────────── */
+    section { padding: 90px 5%; }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--mint);
+      margin-bottom: 0.6rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      color: var(--text-dark);
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 0.6rem;
+    }
+    .section-desc {
+      color: var(--text-muted);
+      font-size: 1rem;
+      max-width: 520px;
+    }
+    .section-header { margin-bottom: 3rem; }
+
+    .divider-line {
+      width: 60px; height: 3px;
+      background: linear-gradient(90deg, var(--mint), rgba(61,219,199,0.2));
+      border-radius: 2px;
+      margin: 1rem 0;
+    }
+
+    /* ── DEPARTMENTS ───────────────────────── */
+    #departments { background: var(--white); }
+
+    .dept-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.6rem;
+    }
+
+    .dept-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2.2rem 1.8rem;
+      text-align: center;
+      cursor: pointer;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .dept-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--mint), var(--mint-soft));
+      transform: scaleX(0);
+      transition: transform 0.35s ease;
+    }
+    .dept-card:hover::before { transform: scaleX(1); }
+    .dept-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--mint-pale);
+    }
+
+    .dept-icon-wrap {
+      width: 72px; height: 72px;
+      background: var(--mint-pale);
+      border-radius: 20px;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 1.4rem;
+      font-size: 1.8rem;
+      color: var(--navy-light);
+      transition: var(--transition);
+    }
+    .dept-card:hover .dept-icon-wrap {
+      background: var(--navy);
+      color: var(--mint);
+      transform: scale(1.08);
+    }
+
+    .dept-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 0.6rem;
+    }
+    .dept-items {
+      font-size: 0.87rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    /* ── WHY US ────────────────────────────── */
+    #why { background: var(--cream); }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.4rem;
+    }
+
+    .why-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      display: flex;
+      gap: 1.3rem;
+      align-items: flex-start;
+      transition: var(--transition);
+    }
+    .why-card:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-3px);
+      border-color: var(--mint-pale);
+    }
+
+    .why-icon {
+      width: 52px; height: 52px; flex-shrink: 0;
+      background: linear-gradient(135deg, var(--navy), var(--navy-light));
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+      color: var(--mint);
+      box-shadow: 0 6px 20px rgba(15,31,61,0.2);
+    }
+    .why-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 0.4rem;
+    }
+    .why-card p { font-size: 0.9rem; color: var(--text-muted); }
+
+    /* ── DELIVERY & TIMING ─────────────────── */
+    #delivery {
+      background: var(--navy);
+      position: relative; overflow: hidden;
+    }
+    #delivery::before {
+      content: '';
+      position: absolute; top: -200px; right: -200px;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(61,219,199,0.09) 0%, transparent 70%);
+    }
+
+    #delivery .section-title { color: var(--white); }
+    #delivery .section-label { color: var(--mint); }
+    #delivery .section-desc { color: rgba(255,255,255,0.55); }
+    #delivery .divider-line { background: linear-gradient(90deg, var(--mint), rgba(61,219,199,0.2)); }
+
+    .delivery-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.6rem;
+      position: relative; z-index: 1;
+    }
+
+    .delivery-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius);
+      padding: 2.5rem 2rem;
+      transition: var(--transition);
+    }
+    .delivery-card:hover {
+      background: rgba(255,255,255,0.08);
+      border-color: rgba(61,219,199,0.3);
+      transform: translateY(-4px);
+    }
+
+    .delivery-card .icon-lg {
+      font-size: 2.4rem;
+      color: var(--mint);
+      margin-bottom: 1.2rem;
+    }
+    .delivery-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      color: var(--white);
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+    }
+    .delivery-card p { color: rgba(255,255,255,0.6); font-size: 0.95rem; margin-bottom: 0.5rem; }
+    .delivery-card .highlight { color: var(--mint); font-weight: 600; }
+
+    .timing-row {
+      display: flex; align-items: center; gap: 0.8rem;
+      padding: 0.7rem 0;
+      border-top: 1px solid rgba(255,255,255,0.07);
+    }
+    .timing-row i { color: var(--mint); width: 20px; text-align: center; }
+    .timing-row span { color: rgba(255,255,255,0.8); font-size: 0.93rem; }
+
+    /* ── CONTACT ───────────────────────────── */
+    #contact { background: var(--white); }
+
+    .contact-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .contact-item {
+      display: flex; align-items: flex-start; gap: 1.2rem;
+      padding: 1.5rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 1.2rem;
+      transition: var(--transition);
+    }
+    .contact-item:hover {
+      border-color: var(--mint-pale);
+      box-shadow: var(--shadow-sm);
+    }
+    .contact-item:last-child { margin-bottom: 0; }
+
+    .contact-icon {
+      width: 50px; height: 50px; flex-shrink: 0;
+      background: var(--mint-pale);
+      border-radius: 13px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+      color: var(--navy-light);
+    }
+    .contact-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--mint);
+      margin-bottom: 0.25rem;
+    }
+    .contact-value {
+      font-size: 1rem;
+      color: var(--text-dark);
+      font-weight: 500;
+    }
+    .contact-value a {
+      color: var(--text-dark);
+      text-decoration: none;
+      transition: var(--transition);
+    }
+    .contact-value a:hover { color: var(--navy-light); }
+
+    /* ── MAP ───────────────────────────────── */
+    .map-section {
+      margin-top: 3rem;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
+      position: relative;
+    }
+    .map-header {
+      background: var(--navy);
+      padding: 1rem 1.5rem;
+      display: flex; align-items: center; gap: 0.8rem;
+    }
+    .map-header i { color: var(--mint); font-size: 1.1rem; }
+    .map-header span {
+      color: var(--white);
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+    .map-header a {
+      margin-left: auto;
+      font-size: 0.78rem;
+      color: var(--mint);
+      text-decoration: none;
+      font-weight: 600;
+      display: flex; align-items: center; gap: 0.4rem;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+    .map-header a:hover { color: var(--mint-soft); }
+    .map-frame {
+      width: 100%;
+      height: 340px;
+      border: none;
+      display: block;
+      filter: grayscale(15%) contrast(1.05);
+    }
+
+    /* WhatsApp CTA card */
+    .wa-card {
+      background: linear-gradient(135deg, #075E54, #128C7E);
+      border-radius: var(--radius);
+      padding: 2.5rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .wa-card::before {
+      content: '';
+      position: absolute; top: -80px; right: -80px;
+      width: 200px; height: 200px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.07);
+    }
+
+    .wa-icon {
+      font-size: 3.2rem;
+      color: #fff;
+      margin-bottom: 1rem;
+    }
+    .wa-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: #fff;
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+    }
+    .wa-card p { color: rgba(255,255,255,0.7); font-size: 0.93rem; margin-bottom: 1.5rem; }
+
+    .btn-wa {
+      display: inline-flex; align-items: center; gap: 0.7rem;
+      background: #ffffff;
+      color: #075E54;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 0.95rem 2.4rem;
+      border-radius: 99px;
+      text-decoration: none;
+      transition: var(--transition);
+      position: relative; z-index: 1;
+    }
+    .btn-wa:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 28px rgba(0,0,0,0.2);
+    }
+    .btn-wa i { font-size: 1.2rem; }
+
+    .social-strip {
+      margin-top: 1.5rem;
+      display: flex; justify-content: center; gap: 1rem;
+    }
+    .social-btn {
+      width: 44px; height: 44px;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+      text-decoration: none;
+      transition: var(--transition);
+    }
+    .social-btn.fb { background: rgba(255,255,255,0.12); color: #fff; }
+    .social-btn.ig { background: rgba(255,255,255,0.12); color: #fff; }
+    .social-btn:hover { background: rgba(255,255,255,0.25); transform: translateY(-2px); }
+
+    .social-note {
+      font-size: 0.73rem;
+      color: rgba(255,255,255,0.5);
+      margin-top: 0.6rem;
+      font-style: italic;
+    }
+
+    /* ── FOOTER ────────────────────────────── */
+    footer {
+      background: var(--navy);
+      padding: 2.5rem 5%;
+      text-align: center;
+      border-top: 1px solid rgba(61,219,199,0.15);
+    }
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.4rem;
+    }
+    .footer-logo span { color: var(--mint); }
+    footer p {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.35);
+    }
+    .footer-mint { color: var(--mint); }
+
+    /* ── FLOATING WA BTN ───────────────────── */
+    .float-wa {
+      position: fixed; bottom: 28px; right: 28px;
+      width: 58px; height: 58px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem;
+      color: #fff;
+      text-decoration: none;
+      box-shadow: 0 6px 24px rgba(37,211,102,0.5);
+      z-index: 999;
+      transition: var(--transition);
+      animation: floatPop 0.6s 1s both;
+    }
+    .float-wa:hover { transform: scale(1.12); box-shadow: 0 10px 36px rgba(37,211,102,0.6); }
+    @keyframes floatPop {
+      from { opacity: 0; transform: scale(0.5); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+
+    /* ── RESPONSIVE ────────────────────────── */
+    @media (max-width: 1024px) {
+      .dept-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 768px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .hero { padding-top: 90px; }
+      .why-grid { grid-template-columns: 1fr; }
+      .delivery-grid { grid-template-columns: 1fr; }
+      .contact-wrapper { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .dept-grid { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+    }
+
+    @media (max-width: 480px) {
+      .dept-grid { grid-template-columns: 1fr; }
+      .hero-actions { flex-direction: column; }
+      .btn-primary, .btn-outline { text-align: center; justify-content: center; }
+    }
+
+    /* ── SCROLL REVEAL ─────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════ NAV ══════════════════════════ -->
+<nav>
+  <div class="nav-logo">Siddique <span>Sons</span></div>
+  <ul class="nav-links">
+    <li><a href="#departments">Departments</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#delivery">Delivery</a></li>
+    <li><a href="#contact" class="nav-cta">Contact Us</a></li>
+  </ul>
+</nav>
+
+<!-- ══════════════════════════ HERO ══════════════════════════ -->
+<section class="hero" id="home">
+  <div class="hero-grid">
+
+    <!-- Left: Branding -->
+    <div>
+      <div class="hero-badge"><i class="fas fa-store"></i> Shahkot's Premium Super Store</div>
+      <div class="hero-logo-block">
+        <div class="logo-sub">Siddique Sons</div>
+        <h1 class="logo-text">Super<br><span class="accent">Store</span></h1>
+        <div class="logo-divider"></div>
+      </div>
+      <p class="tagline-urdu">آپ کی اپنی سہولت، بہترین معیار!</p>
+      <div class="hero-actions">
+        <a href="https://wa.me/92XXXXXXXXXX" class="btn-primary" target="_blank">
+          <i class="fab fa-whatsapp"></i> Order on WhatsApp
+        </a>
+        <a href="#departments" class="btn-outline">
+          <i class="fas fa-th-large"></i> Our Departments
+        </a>
+      </div>
+    </div>
+
+    <!-- Right: Info Panel -->
+    <div class="hero-info-panel">
+
+      <div class="info-item">
+        <div class="info-icon"><i class="fas fa-clock"></i></div>
+        <div>
+          <div class="info-label">Store Timings</div>
+          <div class="info-value">After <strong>Fajar Prayer</strong> — until <strong>Isha Prayer (~10:00 PM)</strong></div>
+        </div>
+      </div>
+
+      <div class="info-item">
+        <div class="info-icon"><i class="fas fa-calendar-check"></i></div>
+        <div>
+          <div class="info-label">Working Days</div>
+          <div class="info-value"><strong>Open 7 Days a Week</strong> — No Holidays</div>
+        </div>
+      </div>
+
+      <div class="info-item">
+        <div class="info-icon"><i class="fas fa-motorcycle"></i></div>
+        <div>
+          <div class="info-label">Home Delivery</div>
+          <div class="info-value">Available <strong>within Shahkot City</strong> limits only</div>
+        </div>
+      </div>
+
+      <div class="info-item">
+        <div class="info-icon"><i class="fas fa-map-marker-alt"></i></div>
+        <div>
+          <div class="info-label">Location</div>
+          <div class="info-value">Nankana Road, near <strong>Sabaz Mandi</strong>, Shahkot</div>
+        </div>
+      </div>
+
+      <div class="info-item">
+        <div class="info-icon"><i class="fas fa-phone"></i></div>
+        <div>
+          <div class="info-label">Call Us</div>
+          <div class="info-value"><a href="tel:+92XXXXXXXXXX" style="color:inherit;text-decoration:none;"><strong>0309 – XXXXXXX</strong></a></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════ WHOLESALE BANNER ══════════════════════════ -->
+<div class="wholesale-banner">
+  <div class="wholesale-inner">
+    <div class="wholesale-tag"><i class="fas fa-tags"></i> Special Offer</div>
+    <h2>Wholesale Rates Available <span style="color:var(--mint)">–</span> Thok Bhi Milta Hai!</h2>
+    <p>Bulk buyers & retailers welcome. Get <span class="accent">wholesale prices</span> on all major categories. Gharon aur dukandaron dono ke liye behtareen deals!</p>
+  </div>
+</div>
+
+<!-- ══════════════════════════ DEPARTMENTS ══════════════════════════ -->
+<section id="departments">
+  <div class="section-header reveal">
+    <div class="section-label"><i class="fas fa-store"></i> &nbsp;What We Offer</div>
+    <h2 class="section-title">Our Store Departments</h2>
+    <div class="divider-line"></div>
+    <p class="section-desc">Everything your household needs — fresh, quality, and always in stock.</p>
+  </div>
+
+  <div class="dept-grid">
+
+    <div class="dept-card reveal reveal-delay-1">
+      <div class="dept-icon-wrap"><i class="fas fa-wheat-awn"></i></div>
+      <div class="dept-name">Grocery</div>
+      <div class="dept-items">Daily essentials · Pulses & Lentils<br>Cooking Oils · Spices & Masalay<br>Atta, Rice & Sugar</div>
+    </div>
+
+    <div class="dept-card reveal reveal-delay-2">
+      <div class="dept-icon-wrap"><i class="fas fa-bread-slice"></i></div>
+      <div class="dept-name">Bakery</div>
+      <div class="dept-items">Fresh Baked Bread · Biscuits<br>Cakes & Pastries<br>Rusks & Snacks</div>
+    </div>
+
+    <div class="dept-card reveal reveal-delay-3">
+      <div class="dept-icon-wrap"><i class="fas fa-bottle-droplet"></i></div>
+      <div class="dept-name">Dairy</div>
+      <div class="dept-items">Pure Fresh Milk · Yogurt (Dahi)<br>Butter & Cream<br>Cold Drinks & Juices</div>
+    </div>
+
+    <div class="dept-card reveal reveal-delay-4">
+      <div class="dept-icon-wrap"><i class="fas fa-soap"></i></div>
+      <div class="dept-name">Household</div>
+      <div class="dept-items">Detergents & Washing Powders<br>Soaps & Shampoos<br>Cleaning Supplies</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════ WHY US ══════════════════════════ -->
+<section id="why">
+  <div class="section-header reveal">
+    <div class="section-label"><i class="fas fa-star"></i> &nbsp;Our Strengths</div>
+    <h2 class="section-title">Why Choose Siddique Sons?</h2>
+    <div class="divider-line"></div>
+    <p class="section-desc">Quality, trust, and value — the three pillars we've built our store upon.</p>
+  </div>
+
+  <div class="why-grid">
+
+    <div class="why-card reveal reveal-delay-1">
+      <div class="why-icon"><i class="fas fa-shield-halved"></i></div>
+      <div>
+        <h3>Trusted Quality</h3>
+        <p>We stock only genuine, high-quality products from trusted brands and local sources you can rely on every day.</p>
+      </div>
+    </div>
+
+    <div class="why-card reveal reveal-delay-2">
+      <div class="why-icon"><i class="fas fa-tags"></i></div>
+      <div>
+        <h3>Wholesale Prices</h3>
+        <p>Both retail and bulk buyers get the best value. Thok rates available — perfect for families, dhabas, and small businesses.</p>
+      </div>
+    </div>
+
+    <div class="why-card reveal reveal-delay-3">
+      <div class="why-icon"><i class="fas fa-motorcycle"></i></div>
+      <div>
+        <h3>Home Delivery (Shahkot)</h3>
+        <p>Order from the comfort of your home. Fast and reliable delivery anywhere within Shahkot City limits.</p>
+      </div>
+    </div>
+
+    <div class="why-card reveal reveal-delay-4">
+      <div class="why-icon"><i class="fas fa-calendar-week"></i></div>
+      <div>
+        <h3>Open All 7 Days</h3>
+        <p>We never close for the week. From Fajar to Isha — whenever you need us, we're here, 365 days a year.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════ DELIVERY & TIMING ══════════════════════════ -->
+<section id="delivery">
+  <div class="section-header reveal">
+    <div class="section-label"><i class="fas fa-truck-fast"></i> &nbsp;Delivery & Timings</div>
+    <h2 class="section-title">We Come to Your Door</h2>
+    <div class="divider-line"></div>
+    <p class="section-desc">Convenience is our promise. Order in — and we'll handle the rest.</p>
+  </div>
+
+  <div class="delivery-grid">
+
+    <div class="delivery-card reveal reveal-delay-1">
+      <div class="icon-lg"><i class="fas fa-house"></i></div>
+      <h3>Home Delivery</h3>
+      <p>We offer <span class="highlight">free home delivery</span> exclusively within <span class="highlight">Shahkot City</span>.</p>
+      <p>Simply WhatsApp your order and we'll bring it right to your door.</p>
+      <div class="timing-row" style="margin-top:1rem;">
+        <i class="fas fa-check-circle"></i>
+        <span>Sirf Shahkot shehar ke andar delivery available hai</span>
+      </div>
+      <div class="timing-row">
+        <i class="fas fa-check-circle"></i>
+        <span>Order via WhatsApp — quick & easy</span>
+      </div>
+      <div class="timing-row">
+        <i class="fas fa-check-circle"></i>
+        <span>Bulk & wholesale orders welcome</span>
+      </div>
+    </div>
+
+    <div class="delivery-card reveal reveal-delay-2">
+      <div class="icon-lg"><i class="fas fa-clock"></i></div>
+      <h3>Store Timings</h3>
+      <p>We keep <span class="highlight">long hours</span> so you never have to rush.</p>
+
+      <div class="timing-row" style="margin-top:1rem;">
+        <i class="fas fa-sun"></i>
+        <span><strong style="color:#fff">Opens:</strong> After Fajar Prayer (early morning)</span>
+      </div>
+      <div class="timing-row">
+        <i class="fas fa-moon"></i>
+        <span><strong style="color:#fff">Closes:</strong> After Isha Prayer (~10:00 PM)</span>
+      </div>
+      <div class="timing-row">
+        <i class="fas fa-calendar-days"></i>
+        <span><strong style="color:#fff">Days:</strong> Monday through Sunday — All 7 days</span>
+      </div>
+      <div class="timing-row">
+        <i class="fas fa-star"></i>
+        <span>No public holiday closures</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════ CONTACT ══════════════════════════ -->
+<section id="contact">
+  <div class="section-header reveal">
+    <div class="section-label"><i class="fas fa-headset"></i> &nbsp;Get In Touch</div>
+    <h2 class="section-title">Contact & Location</h2>
+    <div class="divider-line"></div>
+    <p class="section-desc">Reach out to us anytime — we're always happy to help.</p>
+  </div>
+
+  <div class="contact-wrapper">
+
+    <!-- Left: contact info -->
+    <div>
+
+      <div class="contact-item reveal reveal-delay-1">
+        <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+        <div>
+          <div class="contact-label">Our Address</div>
+          <div class="contact-value">Nankana Road, near Sabaz Mandi, Shahkot, Punjab</div>
+        </div>
+      </div>
+
+      <div class="contact-item reveal reveal-delay-2">
+        <div class="contact-icon"><i class="fas fa-phone-flip"></i></div>
+        <div>
+          <div class="contact-label">Call Us</div>
+          <div class="contact-value"><a href="tel:+92XXXXXXXXXX">0309 – XXXXXXX</a></div>
+        </div>
+      </div>
+
+      <div class="contact-item reveal reveal-delay-3">
+        <div class="contact-icon"><i class="fas fa-clock"></i></div>
+        <div>
+          <div class="contact-label">Opening Hours</div>
+          <div class="contact-value">Fajar – Isha (approx. 10:00 PM) · 7 Days a Week</div>
+        </div>
+      </div>
+
+      <div class="contact-item reveal reveal-delay-4">
+        <div class="contact-icon"><i class="fas fa-motorcycle"></i></div>
+        <div>
+          <div class="contact-label">Delivery Zone</div>
+          <div class="contact-value">Shahkot City Limits Only</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Right: WhatsApp CTA -->
+    <div class="wa-card reveal reveal-delay-2">
+      <div class="wa-icon"><i class="fab fa-whatsapp"></i></div>
+      <h3>Order via WhatsApp</h3>
+      <p>The fastest way to place your order or ask any question. Just send us a message and we'll get back to you right away.</p>
+      <a href="https://wa.me/92XXXXXXXXXX" class="btn-wa" target="_blank">
+        <i class="fab fa-whatsapp"></i> Chat on WhatsApp
+      </a>
+
+      <div class="social-strip">
+        <a href="#" class="social-btn fb" title="Facebook — Coming Soon"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" class="social-btn ig" title="Instagram — Coming Soon"><i class="fab fa-instagram"></i></a>
+      </div>
+      <p class="social-note">Social media pages coming soon — stay tuned!</p>
+    </div>
+
+  </div>
+
+  <!-- Google Map -->
+  <div class="map-section reveal" style="margin-top:2.5rem;">
+    <div class="map-header">
+      <i class="fas fa-map-location-dot"></i>
+      <span>Nankana Road, near Sabaz Mandi, Shahkot, Punjab</span>
+      <a href="https://www.google.com/maps/search/Nankana+Road+near+Sabaz+Mandi+Shahkot+Punjab+Pakistan" target="_blank">
+        <i class="fas fa-external-link-alt"></i> Open in Google Maps
+      </a>
+    </div>
+    <iframe
+      class="map-frame"
+      src="https://maps.google.com/maps?q=Nankana+Road+near+Sabaz+Mandi+Shahkot+Punjab+Pakistan&output=embed&z=15"
+      allowfullscreen
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+      title="Siddique Sons Super Store Location">
+    </iframe>
+  </div>
+
+</section>
+
+<!-- ══════════════════════════ FOOTER ══════════════════════════ -->
+<footer>
+  <div class="footer-logo">Siddique <span>Sons</span> Super Store</div>
+  <p style="margin:0.3rem 0 0.2rem;">Nankana Road, near Sabaz Mandi, Shahkot &nbsp;·&nbsp; <span class="footer-mint">0309-XXXXXXX</span></p>
+  <p>&copy; 2025 Siddique Sons Super Store. All rights reserved.</p>
+</footer>
+
+<!-- Floating WhatsApp Button -->
+<a href="https://wa.me/92XXXXXXXXXX" class="float-wa" target="_blank" title="Order on WhatsApp">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<script>
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
